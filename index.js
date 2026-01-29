@@ -64,43 +64,43 @@ console.log("\n");
 
 
 // --- Part 4A: Strategy Pattern ---
-// console.log("--- 4A: Strategy Pattern ---");
-// const packageDetails = { weight: 2.5, dimensions: { width: 10, height: 8, depth: 3 } };
-// const calculator = new ShippingCalculator();
+console.log("--- 4A: Strategy Pattern ---");
+const packageDetails = { weight: 2.5, dimensions: { width: 10, height: 8, depth: 3 } };
+const calculator = new ShippingCalculator();
 // // Calculate with flat rate
-// calculator.setStrategy(new FlatRateStrategy());
-// const flatRateCost = calculator.calculate(packageDetails);
-// console.log(`Flat Rate Shipping Cost: $${flatRateCost}`);
-// // Calculate with weight-based rate
-// calculator.setStrategy(new WeightBasedStrategy());
-// const weightBasedCost = calculator.calculate(packageDetails);
-// console.log(`Weight-Based Shipping Cost: $${weightBasedCost}`);
-// console.log("\n");
+calculator.setStrategy(new FlatRateStrategy());
+const flatRateCost = calculator.calculate(packageDetails);
+console.log(`Flat Rate Shipping Cost: $${flatRateCost}`);
+// Calculate with weight-based rate
+calculator.setStrategy(new WeightBasedStrategy());
+const weightBasedCost = calculator.calculate(packageDetails);
+console.log(`Weight-Based Shipping Cost: $${weightBasedCost}`);
+console.log("\n");
 
 
 // --- Part 4B: Command Pattern ---
-// console.log("--- 4B: Command Pattern ---");
-// const invoker = new CommandInvoker();
-// const cart = new CartService();
-// const newLaptop = factory.createProduct('electronic', { model: 'MacBook Pro', price: 2500 });
-// const command = new AddToCartCommand(cart, newLaptop);
-// console.log("Initial Cart:", cart.getProducts());
-// invoker.executeCommand(command);
-// console.log("Cart after executing command:", cart.getProducts());
-// invoker.undoLastCommand();
-// console.log("Cart after undoing command:", cart.getProducts());
-// console.log("\n");
+console.log("--- 4B: Command Pattern ---");
+const invoker = new CommandInvoker();
+const cart = new CartService();
+const newLaptop = factory.createProduct('electronic', { model: 'MacBook Pro', price: 2500 });
+const command = new AddToCartCommand(cart, newLaptop);
+console.log("Initial Cart:", cart.getProducts());
+invoker.executeCommand(command);
+console.log("Cart after executing command:", cart.getProducts());
+invoker.undoLastCommand();
+console.log("Cart after undoing command:", cart.getProducts());
+console.log("\n");
 
 
 // --- Part 4C: Observer Pattern ---
-// console.log("--- 4C: Observer Pattern ---");
-// const orderTracker = new OrderTracker('order-456');
-// const emailNotifier = new EmailNotifier();
-// const dashboardNotifier = new DashboardNotifier();
-// orderTracker.addObserver(emailNotifier);
-// orderTracker.addObserver(dashboardNotifier);
-// orderTracker.updateStatus('Processing');
-// console.log("---");
-// orderTracker.removeObserver(emailNotifier);
-// orderTracker.updateStatus('Shipped');
-// console.log("\n");
+console.log("--- 4C: Observer Pattern ---");
+const orderTracker = new OrderTracker('order-456');
+const emailNotifier = new EmailNotifier();
+const dashboardNotifier = new DashboardNotifier();
+orderTracker.addObserver(emailNotifier);
+orderTracker.addObserver(dashboardNotifier);
+orderTracker.updateStatus('Processing');
+console.log("---");
+orderTracker.removeObserver(emailNotifier);
+orderTracker.updateStatus('Shipped');
+console.log("\n");
