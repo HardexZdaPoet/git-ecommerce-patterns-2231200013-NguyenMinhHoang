@@ -44,11 +44,23 @@ console.log("\n");
 
 
 // --- Part 3B: Facade Pattern ---
-// console.log("--- 3B: Facade Pattern ---");
-// const checkout = new CheckoutFacade();
-// const orderDetails = { userId: 'user-123', productIds: [1, 3], shippingInfo: '123 Main St' };
-// checkout.placeOrder(orderDetails);
-// console.log("\n");
+console.log("--- 3B: Facade Pattern ---");
+const checkout = new CheckoutFacade();
+const orderDetails = {
+    items: [1, 3],
+    payment: {
+        amount: 70,
+        userId: 'user-123'
+    },
+    shipping: {
+        address: '123 Main St',
+        userId: 'user-123'
+    }
+};
+checkout.placeOrder(orderDetails);
+console.log("\n");
+
+
 
 
 // --- Part 4A: Strategy Pattern ---

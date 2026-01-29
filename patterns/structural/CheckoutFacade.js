@@ -10,14 +10,40 @@ class CheckoutFacade {
     }
 
     placeOrder(orderDetails) {
-        // TODO: Implement the Facade method.
-        // This method should orchestrate the calls to the subsystem services
-        // in the correct order to simplify the checkout process.
-        // 1. Check if all products are in stock using `inventoryService.checkStock()`.
-        // 2. If they are, process the payment using `paymentService.processPayment()`.
-        // 3. If payment is successful, arrange shipping using `shippingService.arrangeShipping()`.
-        // 4. Log the result of each step. If a step fails, log it and stop.
+        console.log("Starting checkout process...");
+
+        // 1. Check stock
+        const inStock = this.inventoryService.checkStock(orderDetails.items);
+        if (!inStock) {
+            console.log("Order failed: Some items are out of stock.");
+            return;
+        }
+        console.log("Stock check passed.");
+
+        // 2. Process payment (PASS PRIMITIVES, NOT OBJECT)
+        const paymentSuccess = this.paymentService.processPayment(
+            orderDetails.payment.userId,
+            orderDetails.payment.amount
+        );
+
+
+        if (!paymentSuccess) {
+            console.log("Order failed: Payment was not successful.");
+            return;
+        }
+        console.log("Payment processed successfully.");
+
+        // 3. Arrange shipping (PASS PRIMITIVES)
+        this.shippingService.arrangeShipping(
+            orderDetails.shipping.userId,
+            orderDetails.shipping.address
+        );
+        console.log("Shipping arranged successfully.");
+
+        console.log("Order placed successfully!");
     }
+
+
 }
 
 export { CheckoutFacade };
